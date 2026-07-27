@@ -1,0 +1,7 @@
+_target_: d2r2.modelcore.models.baselines.linear_additive.LinearAdditive
+n_genes: null
+n_perts: null
+lr: 0.004716813309487752
+wd: 1.7588044643755207e-08
+inject_covariates: false
+softplus_output: true

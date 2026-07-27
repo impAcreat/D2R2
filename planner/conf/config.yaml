@@ -1,0 +1,87 @@
+defaults:
+  - data: norman19_bin50
+  - paths: default
+  - hydra: default
+  - _self_
+
+
+model:
+  esm2_input_dim: 5120     
+  esm2_proj_dim: 128        
+  pert_emb_dim: 64          
+  ct_emb_dim: 16            
+  hidden_dim: 256           
+  num_heads: 4              
+  num_layers: 3             
+  dropout: 0.1              
+
+
+training:
+  batch_size: 128
+  num_workers: 12
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  warmup_epochs: 5
+  use_weighted_loss: true   
+  next_step_weight: 3.0     
+  scheduler_type: "cosine"  # "cosine" | "step" | "none"
+
+
+dataset:
+  next_step_size: 50      
+  max_steps: 20          
+
+#data split
+
+split:
+  train: 0.8
+  val: 0.1
+  test: 0.1
+  seed: 42
+
+
+# PyTorch Lightning Trainer 
+
+trainer:
+  accelerator: "gpu"
+  devices: [0]              
+  strategy: "ddp"          
+  precision: "16-mixed"    
+  max_epochs: 9
+  log_every_n_steps: 10
+  val_check_interval: 1.0   
+  gradient_clip_val: 1.0   
+
+
+callbacks:
+  model_checkpoint:
+    dirpath: "${paths.log_dir}/${data.name}/${now:%m-%d-%H-%M-%S}/checkpoints"
+    filename: "grn_planner-{epoch:02d}-{val_loss:.4f}"
+    monitor: "val_loss"
+    mode: "min"
+    save_top_k: 2
+    save_last: true
+    verbose: true
+
+  early_stopping:
+    monitor: "val_loss"
+    patience: 3
+    mode: "min"
+    verbose: true
+
+  lr_monitor:
+    logging_interval: "epoch"
+
+
+logger:
+  tensorboard:
+    save_dir: "${paths.log_dir}/${data.name}/${now:%m-%d-%H-%M-%S}/logs"
+    name: "grn_planner"
+    version: null
+
+  csv:
+    save_dir: "${paths.log_dir}/${data.name}/${now:%m-%d-%H-%M-%S}/logs"
+    name: "grn_planner_csv"
+
+
+seed: 42

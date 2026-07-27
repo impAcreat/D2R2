@@ -1,0 +1,59 @@
+# @package _global_
+
+defaults:
+  - override /model: smdm
+  - override /callbacks: default
+  - override /data: vcc_bin50_trainonly_balanced
+
+train: True
+test: False
+
+seed: 42
+task_name: h1_mddm_bin50_c1p4_balanced_seed42
+gene_select: hvg_freq
+
+data:
+  batch_size: 128
+  hvg_key: highly_variable
+  datapath: ${paths.data_dir}/vcc/vcc_selfid_hvg.h5ad
+  perturbation_balance_root: 2.0
+
+model:
+  base_config: SMDM_Cell_Medium
+  num_bins: 50
+  exact_expression_vocab: True
+  num_all_genes: 1000
+  num_control_tokens: 1
+  num_perb_tokens: 4
+  pretrain: False
+  posttrain: True
+  inject_covariates: False
+
+  lr: 5e-4
+  wd: 1e-2
+  lr_minimum: 1e-5
+  warmup_steps_portion: 0.01
+
+  mdm_zero_weight: 1.0
+  mdm_nonzero_weight: 1.0
+  predict_num_iters: 20
+  readout_mode: lookup
+
+trainer:
+  min_epochs: 5
+  max_epochs: 20
+  devices: 4
+  precision: bf16-mixed
+  accumulate_grad_batches: 1
+  check_val_every_n_epoch: 2
+  gradient_clip_val: 1.0
+  use_distributed_sampler: False
+
+callbacks:
+  ema:
+    decay: 0.998
+  model_checkpoint:
+    monitor: val/final_delta_corr
+    mode: max
+    save_last: true
+    save_top_k: 3

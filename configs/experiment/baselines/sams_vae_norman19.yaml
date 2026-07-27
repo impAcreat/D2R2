@@ -1,0 +1,46 @@
+# @package _global_
+
+defaults:
+  - override /model: sams_vae
+  - override /callbacks: default
+  - override /data: norman19
+
+train: True
+test: True
+
+seed: 42
+task_name: baseline_sams_vae_norman19
+
+data:
+  datapath: ${paths.data_dir}/norman19_processed_id_hvg.h5ad
+  batch_size: 2048
+  splitter:
+    max_heldout_fraction_per_covariate: 0.7
+  add_controls: True
+
+trainer:
+  min_epochs: 5
+  max_epochs: 200
+  devices: [0]
+  precision: bf16-mixed
+
+callbacks:
+  model_checkpoint:
+    monitor: val_loss
+  early_stopping:
+    monitor: val_loss
+
+model:
+  dropout: 0.4
+  hidden_dim_cond: 1280
+  hidden_dim_x: 3584
+  inject_covariates_decoder: false
+  inject_covariates_encoder: false
+  latent_dim: 128
+  lr: 3.0263552583537424e-05
+  mask_prior_probability: 0.11384202578456981
+  n_layers_decoder: 2
+  n_layers_encoder_e: 3
+  n_layers_encoder_x: 1
+  softplus_output: true
+  wd: 4.244962253886731e-09

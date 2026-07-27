@@ -1,0 +1,28 @@
+# @package _global_
+
+defaults:
+  - override /model: cellflow
+  - override /callbacks: default
+  - override /data: norman19
+
+train: True
+test: True
+
+seed: 43
+task_name: baseline_cellflow_norman19
+
+data:
+  datapath: ${paths.data_dir}/norman19_processed_id_hvg.h5ad
+  batch_size: 2000
+  splitter:
+    max_heldout_fraction_per_covariate: 0.7
+
+trainer:
+  min_epochs: 5
+  max_epochs: 700
+  devices: [0]
+  precision: 32
+
+model:
+  condition_mode: deterministic
+  conditioning: film

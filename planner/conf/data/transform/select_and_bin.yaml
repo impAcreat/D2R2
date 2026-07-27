@@ -1,0 +1,23 @@
+conf:
+  _target_: d2r2.data.transforms.pipelines.SingleCellPipeline_HvgAndBin
+  _partial_: true
+  bin_load_path: null
+
+dependencies:
+  perturbation_uniques: perturbation_uniques
+  covariate_uniques: covariate_uniques
+  hvg_indices: hvg_indices
+
+# conf:
+#   _target_: d2r2.data.transforms.pipelines.SingleCellPipelineWithGeneSelectionAndBinning_Planner
+#   _partial_: true
+#   top_k: 1000
+#   n_bins: 50
+#   bin_strategy: equal_freq
+#   bin_load_path: null
+#   top_genes_path: null
+
+# dependencies:
+#   perturbation_uniques: perturbation_uniques
+#   covariate_uniques: covariate_uniques
+

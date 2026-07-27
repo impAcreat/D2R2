@@ -1,0 +1,21 @@
+# @package _global_
+
+# specify here default configuration
+# order of defaults determines the order in which configs override each other
+defaults:
+  - _self_
+  - data: ???
+  - paths: default
+  - hydra: default
+
+# task name, determines output directory path
+task_name: "load_data"
+
+# seed for random number generators in pytorch, numpy and python.random
+seed: null
+
+# whether to save the loaded and processed datasets
+save: false
+
+# output directory path for saving processed data
+output_path: "./processed_data"

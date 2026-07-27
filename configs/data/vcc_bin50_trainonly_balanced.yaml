@@ -1,0 +1,32 @@
+defaults:
+  - transform: select_and_bin
+  - testdata_transform: test_transform
+  - splitter: saved_split
+  - evaluation: add_new_metrics
+
+_target_: d2r2.data.balanced_modules.PerturbationBalancedAnnDataLitModule
+datapath: ${paths.data_dir}/vcc/vcc_selfid_hvg.h5ad
+perturbation_key: condition
+perturbation_combination_delimiter: +
+perturbation_control_value: control
+covariate_keys: [covariates_mdm]
+batch_size: 128
+num_workers: 8
+batch_sample: True
+add_controls: True
+use_counts: False
+embedding_key: null
+gene_id_key: gene_id
+hvg_key: highly_variable
+perturbation_balance_root: 2.0
+
+splitter:
+  split_path: ${paths.data_dir}/vcc/vcc_split.csv
+
+transform:
+  conf:
+    bin_load_path: ${paths.resource_dir}/vcc_hvg_freq_bin50_trainonly.npy
+
+testdata_transform:
+  conf:
+    bin_load_path: ${paths.resource_dir}/vcc_hvg_freq_bin50_trainonly.npy

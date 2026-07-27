@@ -1,0 +1,52 @@
+# @package _global_
+
+defaults:
+  - override /model: smdm
+  - override /callbacks: default
+  - override /data: norman19_bin50
+
+train: true
+test: true
+
+seed: 42
+task_name: mddm_train
+gene_select: hvg_freq
+
+data:
+  batch_size: 128
+  hvg_key: highly_variable
+  datapath: ${paths.data_dir}/norman19_processed_id_hvg.h5ad
+
+model:
+  base_config: SMDM_Cell_Medium
+  num_bins: 51
+  num_all_genes: 24907
+  pretrain: False
+  posttrain: True
+
+  inject_covariates: false
+
+  lr: 1e-4
+  wd: 1e-2
+  lr_minimum: 1e-5
+
+  mdm_zero_weight: 1.0
+  mdm_nonzero_weight: 1.0
+  predict_num_iters: 20
+  readout_mode: lookup
+
+trainer:
+  min_epochs: 5
+  max_epochs: 20
+  devices: 2
+  precision: bf16-mixed
+  accumulate_grad_batches: 2
+  check_val_every_n_epoch: 2
+  gradient_clip_val: 1.0
+
+callbacks:
+  ema:
+    decay: 0.998
+  model_checkpoint:
+    monitor: val/final_delta_corr
+    mode: max

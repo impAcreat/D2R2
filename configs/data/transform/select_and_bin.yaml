@@ -1,0 +1,9 @@
+conf:
+  _target_: d2r2.data.transforms.pipelines.SingleCellPipeline_HvgAndBin
+  _partial_: true
+  bin_load_path: null
+
+dependencies:
+  perturbation_uniques: perturbation_uniques
+  covariate_uniques: covariate_uniques
+  hvg_indices: hvg_indices

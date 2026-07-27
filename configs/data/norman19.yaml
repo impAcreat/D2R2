@@ -1,0 +1,22 @@
+defaults:
+  - transform: linear_model_pipeline
+  - testdata_transform: linear_model_pipeline
+  - splitter: combination_prediction_task
+  - evaluation: add_new_metrics
+
+_target_: d2r2.data.modules.AnnDataLitModule
+datapath: ${paths.data_dir}/norman19_processed_id.h5ad
+perturbation_key: condition
+perturbation_combination_delimiter: +
+perturbation_control_value: control
+covariate_keys: [cell_type]
+batch_size: 4000
+num_workers: 8
+batch_sample: True
+add_controls: True
+use_counts: False
+embedding_key: null
+gene_id_key: gene_id
+
+splitter:
+  max_heldout_fraction_per_covariate: 0.7

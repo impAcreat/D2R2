@@ -1,0 +1,22 @@
+# @package _global_
+
+defaults:
+  - /experiment/d2r2/rpm_eval
+  - override /data: vcc_bin50_trainonly_balanced
+  - _self_
+
+task_name: rpm_eval_h1
+model_path: ${oc.env:D2R2_H1_MDDM_CHECKPOINT}
+
+data:
+  datapath: ${paths.data_dir}/vcc/vcc_selfid_hvg.h5ad
+
+model:
+  num_bins: 50
+  exact_expression_vocab: true
+  num_all_genes: 1000
+  num_control_tokens: 1
+  num_perb_tokens: 4
+  biological_prior_ckpt_path: ${oc.env:D2R2_H1_BIO_PRIOR_CHECKPOINT}
+  adaptive_policy_ckpt_path: ${oc.env:D2R2_H1_ADAPTIVE_POLICY_CHECKPOINT}
+  adaptive_weight: 0.05

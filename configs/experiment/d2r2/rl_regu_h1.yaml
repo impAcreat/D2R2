@@ -1,0 +1,21 @@
+# @package _global_
+
+defaults:
+  - /experiment/d2r2/rl_regu
+  - override /data: vcc_bin50_trainonly_balanced
+  - _self_
+
+task_name: rpm_grpo_h1
+model_path: ${oc.env:D2R2_H1_MDDM_CHECKPOINT}
+
+data:
+  batch_size: 96
+  datapath: ${paths.data_dir}/vcc/vcc_selfid_hvg.h5ad
+  perturbation_balance_root: 2.0
+
+model:
+  num_bins: 50
+  exact_expression_vocab: true
+  num_all_genes: 1000
+  num_control_tokens: 1
+  num_perb_tokens: 4

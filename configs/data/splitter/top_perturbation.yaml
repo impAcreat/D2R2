@@ -1,0 +1,10 @@
+# split_path: data/splits ## Specify this path if you want to use a specific saved path for the splits
+task: top_perturbation
+top_fraction: 0.2
+heldout_cell_fraction: 0.3
+min_cells_per_perturbation: 30
+train_control_fraction: 0.3
+test_fraction: 0.7
+splitter_seed: 42
+save: True ## Whether to save the split to disk
+output_path: "${paths.output_dir}/" ## Specify this path if you want to save the split

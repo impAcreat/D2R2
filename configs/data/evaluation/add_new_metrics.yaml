@@ -1,0 +1,58 @@
+split_value_to_evaluate: test
+
+
+evaluation_pipelines:
+  # E-distance
+  - aggregation: pca
+    metric: mmd
+    rank: False
+    
+  # Wasserstein distance
+  - aggregation: pca
+    metric: wasserstein
+    rank: False
+
+  # Symmetrized KL divergence distance
+  - aggregation: pca
+    metric: sym_kldiv
+    rank: False
+
+  # PCC-delta
+  - aggregation: delta
+    metric: pearson
+    rank: False
+
+  - aggregation: average
+    metric: pearson
+    rank: False
+
+  # # Common DEG fraction
+  # - aggregation: deg
+  #   metric: common_degs
+  #   rank: False
+
+  - aggregation: average
+    metric: rmse
+    rank: False
+
+  - aggregation: pca_average
+    metric: cosine
+    rank: False
+
+  - aggregation: logfc
+    metric: cosine
+    rank: True
+
+  # - aggregation: scores
+  #   metric: r2_score
+  #   rank: False
+
+  # - aggregation: scores
+  #   metric: top_k_recall
+  #   rank: False
+
+max_control_cells_per_covariate: 1000
+save_evaluation: True
+save_dir: "${paths.output_dir}/evaluation/"
+chunk_size: 400
+print_summary: True

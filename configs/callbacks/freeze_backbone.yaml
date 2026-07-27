@@ -1,0 +1,2 @@
+freeze_backbone:
+  _target_: d2r2.modelcore.callbacks.FreezeBackbone

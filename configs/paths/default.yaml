@@ -1,0 +1,20 @@
+# path to the project root. Override this when launching outside the repo root.
+project_root: ${oc.env:D2R2_PROJECT_ROOT,.}
+
+# path to data directory
+data_dir: ${oc.env:D2R2_DATA_DIR,${paths.project_root}/data}
+
+# path to transform bin resources
+resource_dir: ${paths.project_root}/data/files
+
+# path to logging directory
+log_dir: ${oc.env:D2R2_LOG_DIR,${paths.project_root}/logs}
+
+# path to reusable checkpoints
+checkpoint_dir: ${oc.env:D2R2_CHECKPOINT_DIR,${paths.project_root}/checkpoints}
+
+# path to output directory, created dynamically by hydra
+output_dir: ${hydra:runtime.output_dir}
+
+# path to working directory
+work_dir: ${hydra:runtime.cwd}

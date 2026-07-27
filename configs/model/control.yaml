@@ -1,0 +1,3 @@
+_target_: d2r2.modelcore.models.baselines.control.Control
+n_genes: null
+n_perts: null

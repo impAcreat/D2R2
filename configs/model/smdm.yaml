@@ -1,0 +1,17 @@
+_target_: d2r2.modelcore.models.MaskedDiffusionModel
+n_genes: null
+n_perts: null
+
+## Optimizer params
+lr: 4e-4
+wd: 1e-2
+lr_minimum: 4e-5
+warmup_steps_portion: 0.01
+
+## Model params
+base_config: SMDM_Cell_Medium
+num_control_tokens: 64
+exact_expression_vocab: false
+control_noise_std: 0.0
+mdm_zero_weight: 1.0
+mdm_nonzero_weight: 1.0

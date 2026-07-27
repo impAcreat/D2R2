@@ -1,0 +1,6 @@
+split_value_to_evaluate: test
+
+max_control_cells_per_covariate: 1000
+save_evaluation: False
+chunk_size: 64
+print_summary: False

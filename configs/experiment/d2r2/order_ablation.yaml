@@ -1,0 +1,40 @@
+# @package _global_
+
+defaults:
+  - override /model: smdm
+  - override /callbacks: none
+  - override /data: norman19_bin50
+
+train: false
+test: true
+
+seed: 42
+task_name: order_ablation_norman
+gene_select: hvg_freq
+model_path: ${oc.env:D2R2_MDDM_CHECKPOINT}
+
+data:
+  batch_size: 64
+  hvg_key: highly_variable
+  datapath: ${paths.data_dir}/norman19_processed_id_hvg.h5ad
+
+model:
+  base_config: SMDM_Cell_Medium
+  num_bins: 51
+  num_all_genes: 24907
+  pretrain: false
+  posttrain: true
+  inject_covariates: false
+
+  use_rpm: false
+  generation_order: random
+  generation_order_path: null
+  predict_num_iters: 20
+  sample_temperature: 1.0
+  readout_mode: lookup
+  test_generation_seed: 20260715
+
+trainer:
+  devices: 1
+  strategy: auto
+  precision: bf16-mixed

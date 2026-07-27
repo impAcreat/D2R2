@@ -1,0 +1,119 @@
+[build-system]
+requires = ["setuptools>=70.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "d2r2"
+description = "D2R2: Discrete Diffusion with Regulation Reinforcement for Single-Cell Perturbation Prediction"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "BSD-3-Clause"}
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    'numpy',
+    'pyyaml',
+    'pandas',
+    'anndata',
+    'scanpy',
+    'pertpy',
+    'scipy==1.12.0',
+    'tqdm',
+    'lightning',
+    "torch",
+    "torchvision",
+    "xformers",
+    "torch-geometric",
+    "typing-extensions",
+    "tensorboard",
+    "hydra-core",
+    "hydra_colorlog",
+    'mlflow-skinny',
+    'matplotlib',
+    'seaborn',
+    'scikit-learn',
+    'scikit-misc',
+    'adjusttext',
+    'pytest',
+    'rich',
+    'psycopg2-binary',
+    'optuna',
+    'ray',
+    'python-dotenv',
+    'geomloss',
+    'gdown',
+    'pybiomart',
+    "flash-attn",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+]
+test = [
+    "pytest",
+    "pytest-cov",
+]
+cli = [
+    "click",
+    "rich",
+]
+embedding = [
+    "scgpt",
+]
+
+[project.scripts]
+d2r2-train = "d2r2.modelcore.train:main"
+d2r2-predict = "d2r2.modelcore.predict:main"
+d2r2-download = "d2r2.data.accessors.download_all_datasets:main"
+
+[tool.setuptools]
+packages = [
+    "d2r2",
+    "d2r2.analysis",
+    "d2r2.analysis.benchmarks",
+    "d2r2.configs",
+    "d2r2.data",
+    "d2r2.data.accessors",
+    "d2r2.data.datasets",
+    "d2r2.data.preprocess",
+    "d2r2.data.transforms",
+    "d2r2.modelcore",
+    "d2r2.modelcore.callbacks",
+    "d2r2.modelcore.models",
+    "d2r2.modelcore.models.FMs",
+    "d2r2.modelcore.models.baselines",
+    "d2r2.modelcore.nn",
+    "d2r2.modelcore.nn.cell_flow",
+    "d2r2.planner",
+    "d2r2.planner.src",
+    "d2r2.planner.src.datamodules",
+    "d2r2.planner.src.models",
+]
+
+[tool.setuptools.package-dir]
+d2r2 = "."
+
+[tool.setuptools.package-data]
+d2r2 = [
+    "configs/**/*.yaml",
+    #"data/files/*.npy",
+    "planner/conf/**/*.yaml",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "d2r2.modelcore.VERSION"}
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+
+
+[tool.ruff.lint.per-file-ignores]
+# Ignore `E402` (import violations) in all `__init__.py` files, and in `path/to/file.py`.
+"__init__.py" = ["F401"]
+"*.ipynb" = ["E402", "F401"]
+# "path/to/file.py" = ["E402"]

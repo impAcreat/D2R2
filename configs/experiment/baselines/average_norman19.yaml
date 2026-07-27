@@ -1,0 +1,31 @@
+# @package _global_
+
+defaults:
+  - override /model: average
+  - override /callbacks: default
+  - override /data: norman19
+
+train: True
+test: True
+
+seed: 42
+task_name: baseline_average_norman19
+
+data:
+  datapath: ${paths.data_dir}/norman19_processed_id_hvg.h5ad
+  batch_size: 2048
+  splitter:
+    max_heldout_fraction_per_covariate: 0.7
+  add_controls: True
+
+trainer:
+  min_epochs: 1
+  max_epochs: 1
+  devices: [0]
+  precision: 32
+
+callbacks:
+  model_checkpoint:
+    monitor: val_loss
+  early_stopping:
+    monitor: val_loss

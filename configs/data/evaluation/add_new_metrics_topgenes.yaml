@@ -1,0 +1,59 @@
+split_value_to_evaluate: test
+
+evaluation_pipelines:
+  # E-distance
+  - aggregation: pca
+    metric: mmd
+    rank: True
+    n_top_genes: 100
+  # Wasserstein distance
+  - aggregation: pca
+    metric: wasserstein
+    rank: True
+    n_top_genes: 100
+  # Symmetrized KL divergence distance
+  - aggregation: pca
+    metric: sym_kldiv
+    rank: True
+    n_top_genes: 100
+  # PCC-delta
+  - aggregation: delta
+    metric: pearson
+    rank: True
+    n_top_genes: 100
+  # Common DEG fraction
+  - aggregation: deg
+    metric: common_degs
+    rank: False
+    n_top_genes: 100
+
+  - aggregation: average
+    metric: rmse
+    rank: True
+    n_top_genes: 100
+
+  - aggregation: pca_average
+    metric: cosine
+    rank: True
+    n_top_genes: 100
+
+  - aggregation: logfc
+    metric: cosine
+    rank: True
+    n_top_genes: 100
+
+  - aggregation: scores
+    metric: r2_score
+    rank: False
+    n_top_genes: 100
+
+  - aggregation: scores
+    metric: top_k_recall
+    rank: False
+    n_top_genes: 100
+
+max_control_cells_per_covariate: 1000
+save_evaluation: True
+save_dir: "${paths.output_dir}/evaluation/"
+chunk_size: 400
+print_summary: True

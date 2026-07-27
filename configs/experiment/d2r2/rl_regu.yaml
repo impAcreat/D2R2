@@ -1,0 +1,71 @@
+# @package _global_
+
+defaults:
+  - override /model: smdm
+  - override /callbacks: grpo_noema
+  - override /data: norman19_bin50
+
+train: true
+test: false
+
+seed: 42
+task_name: rpm_grpo_norman
+gene_select: hvg_freq
+model_path: ${oc.env:D2R2_MDDM_CHECKPOINT}
+
+data:
+  batch_size: 96
+  hvg_key: highly_variable
+  datapath: ${paths.data_dir}/norman19_processed_id_hvg.h5ad
+
+model:
+  base_config: SMDM_Cell_Medium
+  num_bins: 51
+  num_all_genes: 24907
+  pretrain: false
+  posttrain: true
+  inject_covariates: false
+
+  lr: 3e-6
+  wd: 1e-4
+  lr_minimum: 3e-6
+
+  use_rpm: true
+  rpm_mode: learned
+  biological_prior_ckpt_path: null
+  adaptive_policy_ckpt_path: null
+  adaptive_weight: 0.10
+  rpm_rollout_temperature: 0.01
+  rpm_embedding_dim: 64
+  rpm_hidden_dim: 128
+  rpm_dropout: 0.0
+
+  rl_stage: true
+  grpo_group_size: 4
+  grpo_clip_epsilon: 0.15
+  grpo_kl_coefficient: 0.05
+  grpo_num_iterations: 1
+  grpo_steps_per_generation: 4
+  grpo_branch_step: 5
+
+  mdm_zero_weight: 1.0
+  mdm_nonzero_weight: 1.0
+  predict_num_iters: 20
+  readout_mode: lookup
+
+trainer:
+  min_epochs: 1
+  max_epochs: 10
+  max_steps: 50
+  devices: 2
+  precision: bf16-mixed
+  log_every_n_steps: 1
+  limit_val_batches: 0
+  num_sanity_val_steps: 0
+
+callbacks:
+  model_checkpoint:
+    monitor: null
+    save_top_k: -1
+    save_last: false
+    every_n_train_steps: 50

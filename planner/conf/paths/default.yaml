@@ -1,0 +1,27 @@
+# path to the project root. By default this is the directory where the planner
+# training command is launched.
+project_root: ${oc.env:D2R2_PROJECT_ROOT,.}
+
+# path to data directory
+data_dir: ${oc.env:D2R2_DATA_DIR,${paths.project_root}/data}
+
+# path to logging directory
+log_dir: ${oc.env:D2R2_LOG_DIR,${paths.project_root}/logs}/planner
+
+# path to transform bin directory
+bin_dir: ${paths.project_root}/data/files
+resource_dir: ${paths.bin_dir}
+
+# path to GRN-side resources used by the planner.
+grn_dir: ${oc.env:D2R2_GRN_DIR,${paths.project_root}/grn}
+
+# path to repository-shipped planner resources.
+planner_resource_dir: ${paths.project_root}/planner
+
+# path to output directory, created dynamically by hydra
+# path generation pattern is specified in `configs/hydra/default.yaml`
+# use it to store all files generated during the run, like ckpts and metrics
+output_dir: ${hydra:runtime.output_dir}
+
+# path to working directory
+work_dir: ${paths.project_root}

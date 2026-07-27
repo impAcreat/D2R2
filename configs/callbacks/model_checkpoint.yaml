@@ -1,0 +1,9 @@
+model_checkpoint:
+  _target_: lightning.pytorch.callbacks.ModelCheckpoint
+  monitor: val/mdm_loss # quantity to monitor
+  save_last: True  # save the last checkpoint
+  save_top_k: 3  # number of best models to save based on the monitored quantity
+  # save_on_exception: True  # save a checkpoint if an exception occurs during training
+  dirpath: ${hydra:runtime.output_dir}/ckpts # directory to save checkpoints
+  # every_n_train_steps: 80 # save checkpoint every n train steps
+  # every_n_epochs: 5 # save checkpoint every n epochs

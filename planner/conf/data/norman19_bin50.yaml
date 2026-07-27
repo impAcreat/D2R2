@@ -1,0 +1,43 @@
+_target_: d2r2.planner.src.datamodules.wrapped_anndata.WrappedAnnDataModule
+
+defaults:
+  - splitter: combination_prediction_task
+  - transform: select_and_bin
+  - testdata_transform: select_and_bin
+  - evaluation: evaluation_planner
+
+# ------------------- AnnDataLitModule ---------------------
+name: norman19_bin50
+datapath: ${paths.data_dir}/norman19_processed_id.h5ad
+perturbation_key: condition
+perturbation_combination_delimiter: +
+perturbation_control_value: control
+covariate_keys: [covariates_mdm]
+batch_size: 16
+num_workers: 8
+seed: 42
+batch_sample: True
+add_controls: True
+use_counts: False
+embedding_key: null
+gene_id_key: gene_id
+hvg_key: highly_variable
+
+splitter:
+  max_heldout_fraction_per_covariate: 0.7
+  save: False
+transform:
+  conf:
+    bin_load_path: "${paths.resource_dir}/norman_hvg_freq.npy"
+testdata_transform:
+  conf:
+    bin_load_path: "${paths.resource_dir}/norman_hvg_freq.npy"
+
+# ------------------- dataset ---------------------
+
+esm2_path: "${paths.grn_dir}/grn_order/data/ESM2_pert_features.pt"
+
+grn_path: 
+  k562: "${paths.grn_dir}/DeepSEM/filtered_grn/norman_hvg/6000edge/grn_k562_deepsem_filtered.csv"
+pagerank_path:
+  k562: "${paths.grn_dir}/DeepSEM/grn_order/norman_hvg/6000edge/pagerank_k562_deepsem.csv"
