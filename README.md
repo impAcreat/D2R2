@@ -19,6 +19,11 @@
 Official implementation of **D²R²: Discrete Diffusion with Regulation
 Reinforcement for Single-Cell Perturbation Prediction** (AAAI 2027).
 
+<p align="center">
+  <img src="assets/generation_demo.gif" width="760" alt="Regulation-guided generation: at each step RPM scores the masked genes, a few are selected, and MDDM fills in their expression tokens">
+</p>
+<p align="center"><sub>Schematic of regulation-guided generation with 16 genes and 6 steps. In the paper, D²R² generates 1,000 genes in 20 steps.</sub></p>
+
 D2R2 predicts single-cell responses to genetic perturbations by making gene
 generation order an explicit part of the model. A Masked Discrete Diffusion
 Model (MDDM) generates expression tokens, while a Regulatory Policy Module
@@ -32,6 +37,11 @@ RPM combines two complementary signals:
 During GRPO, MDDM remains frozen and only the adaptive policy is updated.
 Rollouts share a prefix and branch once at a configurable reveal step
 (`model.grpo_branch_step`, default: `5`).
+
+<p align="center">
+  <img src="assets/framework.png" width="900" alt="Overview of the D2R2 framework">
+</p>
+<p align="center"><sub>Overview of the D²R² framework (Figure 2 in the paper).</sub></p>
 
 ## Installation
 
@@ -159,6 +169,7 @@ planner/                       biological-prior GNN
 configs/experiment/d2r2/       reproducible experiment configs
 scripts/                       preprocessing and evaluation utilities
 tests/                         focused model tests
+assets/                        README figures
 ```
 
 Experiment outputs, checkpoints, resolved Hydra configs, and machine-specific
