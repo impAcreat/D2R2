@@ -5,10 +5,19 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2608.15288"><img alt="arXiv 2608.15288" src="https://img.shields.io/badge/arXiv-2608.15288-b31b1b"></a>
+  <a href="https://impacreat.github.io/D2R2/"><img alt="Project page" src="https://img.shields.io/badge/Project-page-0b5d63"></a>
+  <img alt="AAAI 2027" src="https://img.shields.io/badge/AAAI-2027-1f4e9c">
+</p>
+
+<p align="center">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white">
   <img alt="License BSD-3-Clause" src="https://img.shields.io/badge/License-BSD--3--Clause-4c1">
 </p>
+
+Official implementation of **D²R²: Discrete Diffusion with Regulation
+Reinforcement for Single-Cell Perturbation Prediction** (AAAI 2027).
 
 D2R2 predicts single-cell responses to genetic perturbations by making gene
 generation order an explicit part of the model. A Masked Discrete Diffusion
@@ -19,14 +28,6 @@ RPM combines two complementary signals:
 
 - a GNN-based biological prior learned from a gene regulatory graph;
 - a state- and perturbation-aware MLP optimized with GRPO.
-
-The full policy standardizes both score vectors per cell and applies the MLP as
-an adaptive residual:
-
-```text
-RPM score = standardize(biological prior)
-          + alpha * standardize(adaptive policy)
-```
 
 During GRPO, MDDM remains frozen and only the adaptive policy is updated.
 Rollouts share a prefix and branch once at a configurable reveal step
@@ -162,6 +163,22 @@ tests/                         focused model tests
 
 Experiment outputs, checkpoints, resolved Hydra configs, and machine-specific
 paths are intentionally excluded from the repository.
+
+## Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@inproceedings{fan2027d2r2,
+  title     = {{D$^2$R$^2$}: Discrete Diffusion with Regulation Reinforcement
+               for Single-Cell Perturbation Prediction},
+  author    = {Fan, Ninghan and Liu, Qi and Zhu, Xunuo and Sun, Yukai and
+               Chen, Luyuan and Zhou, Xuheng and Du, Yuetian and Kong, Ming and
+               Zhu, Xiaojun and Liu, Jie and Zhou, Zhan and Zhu, Qiang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
 
 ## License
 
